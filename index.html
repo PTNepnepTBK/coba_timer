@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer Controller</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Countdown Timer</h1>
+        <div class="input-group">
+            <div class="input-field">
+                <label for="minutes">Menit</label>
+                <input type="number" id="minutes" min="0" placeholder="0">
+            </div>
+            <div class="input-field">
+                <label for="seconds">Detik</label>
+                <input type="number" id="seconds" min="0" max="59" placeholder="0" required>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button id="startBtn" class="btn btn-start">Start</button>
+            <button id="stopBtn" class="btn btn-stop" disabled>Stop</button>
+            <button id="resetBtn" class="btn btn-reset" disabled>Reset</button>
+        </div>
+
+        <div class="info">
+            <p>Status: <span id="status">Siap</span></p>
+            <p id="countdownWindow" style="display: none;">
+                Tab countdown sudah dibuka! 
+                <button id="openNewTab" class="btn btn-small">Buka Tab Baru</button>
+            </p>
+        </div>
+
+        <div class="instructions">
+            <h3>Instruksi:</h3>
+            <ul>
+                <li>Masukkan menit dan/atau detik</li>
+                <li>Tekan Enter atau klik Start untuk memulai</li>
+                <li>Tab baru akan terbuka otomatis untuk menampilkan countdown</li>
+                <li>Gunakan tab baru tersebut untuk ditampilkan di OBS</li>
+                <li>Pastikan file <strong>alarm.mp3</strong> ada di folder project</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

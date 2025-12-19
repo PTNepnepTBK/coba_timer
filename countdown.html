@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Display</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .countdown-container {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .countdown-display {
+            font-size: 120px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            letter-spacing: 10px;
+            font-family: 'Courier New', monospace;
+            min-width: 500px;
+        }
+
+        .countdown-label {
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .status {
+            font-size: 36px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 30px;
+            font-weight: 300;
+        }
+
+        .warning-flash {
+            animation: flash 1s ease-in-out;
+        }
+
+        @keyframes flash {
+            0% {
+                color: white;
+            }
+            50% {
+                color: #ff0000;
+            }
+            100% {
+                color: white;
+            }
+        }
+
+        /* Hide audio element */
+        audio {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="countdown-container">
+        <div class="countdown-display" id="display">00:00</div>
+        <div class="countdown-label" id="label">READY</div>
+        <div class="status" id="status"></div>
+    </div>
+
+    <div id="clickOverlay" style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.9);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        cursor: pointer;
+    ">
+        <div style="text-align: center; color: white;">
+            <div style="font-size: 48px; margin-bottom: 20px;">🔊</div>
+            <div style="font-size: 24px;">Klik di mana saja untuk mengaktifkan audio</div>
+        </div>
+    </div>
+
+    <audio id="alarmSound" preload="auto">
+        <source src="alarm.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="countdown.js"></script>
+</body>
+</html>
